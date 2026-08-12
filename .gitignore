@@ -1,0 +1,34 @@
+# large image/patch data
+data/
+EI_data/ei_masks/
+EI_data/ei_split/
+af_masks/
+af_split/
+vanderbilt/
+
+# generated data files
+*.csv
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.geojson
+
+# model checkpoints
+*.pt
+*.pth
+
+# python cache
+__pycache__/
+*.pyc
+
+# jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
+
+# jupyter scratch/cache
+.virtual_documents/
+jupyter-*.out
