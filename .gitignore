@@ -32,3 +32,4 @@ __pycache__/
 # jupyter scratch/cache
 .virtual_documents/
 jupyter-*.out
+jupyter_job.sh
