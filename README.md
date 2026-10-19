@@ -1,22 +1,22 @@
 # Virtual H&E Staining
 
-When doctors need to diagnose diseases like cancer from a tissue sample, they typically rely on a slow, decades-old chemical staining process that uses up part of the sample in order to make it visible under a microscope. This project trains AI models to instantly generate that same clear, colorful stained image from a faster, non-destructive scan instead - a step toward quicker diagnoses and better-preserved tissue for further testing.
+Hematoxylin and eosin (H&E) staining is the most widely used tissue staining practice in pathology. However, H&E staining is destructive and restricts further same-sample assays. In contrast, autofluorescence (AF) imaging is label-free and non-destructive, but lacks the color contrast and nuclear delineation H&E provides. This project evaluated the feasibility of generating biologically accurate virtually stained colon H&E patches from corresponding autofluorescence images.
 
 ## Overview
 
-Autofluorescence (AF) whole-slide scans are co-registered to real hematoxylin and eosin (H&E) stained slides using VALIS (https://github.com/MathOnco/valis), producing pixel-aligned AF/H&E pairs. A second imaging modality (EI) is co-registered into the same pipeline. These aligned pairs are split into patches and used to train and compare three image-to-image translation architectures for virtual staining:
+Autofluorescence (AF) whole-slide scans are co-registered to real hematoxylin and eosin (H&E) stained slides using VALIS (https://github.com/MathOnco/valis), producing pixel-aligned AF/H&E pairs. These aligned pairs are split into patches and used to train and compare four image-to-image translation architectures for virtual staining:
 
 - U-Net - direct supervised regression (MSE loss)
 - pix2pix - conditional GAN with paired L1 supervision
 - CycleGAN - dual-generator adversarial + cycle-consistency setup, augmented with direct paired supervision to correct cross-modality intensity mapping errors
+- Latent diffusion model - frozen VAE and conditional U-Net denoiser, AF-conditioned latent diffusion (DDPM training, DDIM sampling) 
 
-All three are evaluated on SSIM, PSNR, and FID against held-out test patches.
+Models were evaluated on SSIM and PSNR against held-out test patches for pixel-level accuracy. Biological fidelity was assessed using HoVer-Net for nucleus detection and classification, and UNI2-h, a pathology foundation model, for embedding comparison.
 
 ## Repo structure
 
 notebooks/          unet.ipynb, pix2pix.ipynb, cyclegan.ipynb - model training and evaluation
 af_splitting.ipynb  splits AF whole-slide scans into per-sample crops using QuPath GeoJSON masks
-ei_splitting.ipynb  same, for the EI modality
 valis_reg.ipynb     VALIS co-registration of AF, H&E, and EI
 patch_dataset.ipynb builds the patch-level training dataset from registered images
 utils/              dataset.py, dataloaders.py - shared dataset and pairing logic
